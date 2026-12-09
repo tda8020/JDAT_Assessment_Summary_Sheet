@@ -1296,6 +1296,97 @@
       color: #fecaca;
     }
 
+    /* Step 5-1b：印刷・PDF出力選択モーダル（非印刷・表レイアウト非干渉） */
+    #print-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background-color: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #print-modal-backdrop.open {
+      display: flex;
+    }
+    .print-modal {
+      width: 460px;
+      max-width: 95vw;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .print-modal-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .print-filename-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #7dd3fc;
+      background-color: #020617;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      padding: 6px 9px;
+      word-break: break-all;
+    }
+    .print-opt-card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .print-opt-card.primary {
+      border-color: #38bdf8;
+    }
+    .print-opt-card.emerald {
+      border-color: #10b981;
+    }
+    .print-opt-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .print-opt-badge {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      background-color: rgba(56, 189, 248, 0.2);
+      border: 1px solid #0284c7;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .print-opt-badge.emerald {
+      background-color: rgba(16, 185, 129, 0.2);
+      border-color: #059669;
+      color: #6ee7b7;
+    }
+    .print-opt-desc {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .print-modal-footer {
+      padding: 8px 16px 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
     /* =========================================================
        ワークスペース＆A4横（1123px × 794px @96dpi）固定シート
        内部有効幅 = 1123 - 32 - 31 = 1060px
@@ -1912,6 +2003,7 @@
       #csv-drawer,
       #sheets-backdrop,
       #sheets-drawer,
+      #print-modal-backdrop,
       .extra-page-wrapper.hidden-pane-page {
         display: none !important;
       }
@@ -1981,7 +2073,7 @@
             📊 災歯2-3（総括表＜概観版＞）
           </button>
         </div>
-        <span class="step-badge">Step 4-4：並び替え・重複統合・個別行管理対応</span>
+        <span class="step-badge">Step 5-1c：2-2・2-3 一括印刷・PDF出力対応</span>
       </div>
 
       <div class="toolbar-right">
@@ -2039,8 +2131,8 @@
           <button type="button" id="zoom-indicator" class="btn-zoom-val" onclick="setExactZoom(1)" title="100%表示">100%</button>
           <button type="button" class="btn-zoom" onclick="stepZoom(0.1)" title="拡大">＋</button>
         </div>
-        <button type="button" class="btn-print" onclick="window.print()">
-          🖨️ 印刷プレビュー
+        <button type="button" class="btn-print" onclick="openPrintModal()">
+          🖨️ 印刷 / PDF出力
         </button>
       </div>
     </div>
@@ -2603,6 +2695,53 @@
     </div>
   </aside>
 
+  <!-- Step 5-1b：印刷・PDF出力選択モーダル（非印刷・表レイアウト非干渉） -->
+  <div id="print-modal-backdrop" onclick="if(event.target===this) closePrintModal()" aria-hidden="true">
+    <div class="print-modal" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+      <div class="csv-drawer-header">
+        <div id="print-modal-title" class="csv-drawer-title">🖨️ 印刷 / PDF出力（A4横）</div>
+        <button type="button" class="csv-drawer-close" onclick="closePrintModal()" title="閉じる" aria-label="閉じる">×</button>
+      </div>
+      <div class="print-modal-body">
+        <div>
+          <div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;">PDF保存時の自動ファイル名候補：</div>
+          <div id="print-modal-filename" class="print-filename-box"></div>
+        </div>
+
+        <div class="print-opt-card primary">
+          <div class="print-opt-title">
+            <span id="print-opt-current-label">① 現在表示中の様式のみ出力</span>
+            <span class="print-opt-badge">A4横</span>
+          </div>
+          <div class="print-opt-desc">
+            現在画面に表示している様式（全ページ分）を印刷、またはPDFとして保存します。<br>
+            ※ 印刷画面の送信先で <strong>「PDFに保存」</strong>（背景のグラフィック：オン）を選ぶと文字コピー可能なPDFになります。
+          </div>
+          <button type="button" class="sheet-btn indigo" style="flex: 0 0 auto; background-color: #0284c7; border-color: #38bdf8;" onclick="executeCurrentSheetPrint()">
+            🖨️ 現在表示中の様式を印刷 / PDF保存
+          </button>
+        </div>
+
+        <div class="print-opt-card emerald" id="print-opt-both-card">
+          <div class="print-opt-title">
+            <span id="print-opt-both-label">② 【災歯2-2】と【災歯2-3】を両方まとめて一括出力</span>
+            <span class="print-opt-badge emerald">一括連続出力</span>
+          </div>
+          <div class="print-opt-desc">
+            <strong>災歯2-2（全頁）→ 改ページ → 災歯2-3（全頁）</strong> の順でA4横一括出力します（出力後は元のタブ表示へ自動で戻ります）。<br>
+            <span style="color: #94a3b8;">PDFファイル名候補：</span><span id="print-modal-both-filename" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #6ee7b7;"></span>
+          </div>
+          <button type="button" class="sheet-btn emerald" style="flex: 0 0 auto;" onclick="executeBothSheetsPrint()">
+            📚 災歯2-2 と 災歯2-3 を両方まとめて印刷 / PDF保存
+          </button>
+        </div>
+      </div>
+      <div class="print-modal-footer">
+        <button type="button" class="btn-sub" onclick="closePrintModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 操作フィードバック用トースト通知（非印刷） -->
   <div id="toast-notice" role="status" aria-live="polite"></div>
 
@@ -2618,6 +2757,7 @@
     const CSV_RECORDS_KEY = 'saishi_2_2_2_3_imported_csv_v1';
     const SAVED_SHEETS_KEY = 'saishi_2_2_2_3_saved_sheets_v1';
     const ACTIVE_SHEET_ID_KEY = 'saishi_2_2_2_3_active_sheet_id_v1';
+    const ORIGINAL_DOC_TITLE = document.title;
 
     /* 【災歯2-2】データ行 28入力列のキー定義（列1〜列28） */
     const TABLE_22_COL_KEYS = [
@@ -2658,6 +2798,7 @@
     let activeSavedSheetId = null;
     let pendingDeleteSheetId = null;
     let renamingSheetId = null;
+    let isPrintingBothSheets = false;
 
     function escapeHtml(str) {
       return String(str || '')
@@ -5624,6 +5765,7 @@
           closeEvalPicker();
           closeCsvDrawer();
           closeSheetsDrawer();
+          closePrintModal();
         }
       });
 
@@ -5729,7 +5871,9 @@
       document.querySelectorAll('[data-meta]').forEach(bindSingleMetaInput);
     }
 
+    /* 様式タブ切替（災歯2-2 ⇔ 災歯2-3） */
     function switchSummarySheet(target, silent = false) {
+      cleanupBothSheetsPrint();
       closeEvalPicker();
       showPageDeleteConfirm(false);
       currentSheetTab = target === '2-3' ? '2-3' : '2-2';
@@ -5799,6 +5943,186 @@
       renderScale(next);
     }
 
+    /* Step 5-1a & 5-1c：PDF保存時のファイル名自動生成（単一様式／2-2・2-3両方一括）＆印刷後タイトル自動復帰 */
+    function buildAutoPrintFilename(bothSheets = false) {
+      const sheetCode = bothSheets ? '災歯2-2_2-3' : (currentSheetTab === '2-2' ? '災歯2-2' : '災歯2-3');
+      const muniEl = document.querySelector('[data-meta="municipality"]');
+      const rawMuni = muniEl ? muniEl.value.trim() : '';
+      const safeMuni = rawMuni
+        .replace(/[\\/:*?"<>|\r\n\s　]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 30);
+
+      const yyEl = document.querySelector('[data-meta="created_yy"]');
+      const mmEl = document.querySelector('[data-meta="created_mm"]');
+      const ddEl = document.querySelector('[data-meta="created_dd"]');
+      const yy = yyEl ? parseInt(toHalfWidthDigits(yyEl.value), 10) : NaN;
+      const mm = mmEl ? parseInt(toHalfWidthDigits(mmEl.value), 10) : NaN;
+      const dd = ddEl ? parseInt(toHalfWidthDigits(ddEl.value), 10) : NaN;
+
+      const now = new Date();
+      let ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      if (!isNaN(mm) && !isNaN(dd) && mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        const fullYear = !isNaN(yy) ? (yy < 100 ? 2000 + yy : yy) : now.getFullYear();
+        ymd = `${fullYear}${String(mm).padStart(2, '0')}${String(dd).padStart(2, '0')}`;
+      }
+
+      return safeMuni ? `${sheetCode}_${safeMuni}_${ymd}` : `${sheetCode}_${ymd}`;
+    }
+
+    /* Step 5-1b & 5-1c：印刷・PDF出力選択モーダルの開閉と単一／両方一括出力の実行 */
+    function openPrintModal() {
+      cleanupBothSheetsPrint();
+      closeEvalPicker();
+      closeCsvDrawer();
+      closeSheetsDrawer();
+      showClearConfirm(false);
+      showPageDeleteConfirm(false);
+      fitAllOverlayFields();
+
+      const fnameEl = document.getElementById('print-modal-filename');
+      if (fnameEl) {
+        fnameEl.textContent = `${buildAutoPrintFilename(false)}.pdf`;
+      }
+
+      const bothFnameEl = document.getElementById('print-modal-both-filename');
+      if (bothFnameEl) {
+        bothFnameEl.textContent = `${buildAutoPrintFilename(true)}.pdf`;
+      }
+
+      const p22 = pageCounts['2-2'] || 1;
+      const p23 = pageCounts['2-3'] || 1;
+
+      const curLabelEl = document.getElementById('print-opt-current-label');
+      if (curLabelEl) {
+        const pCnt = pageCounts[currentSheetTab] || 1;
+        curLabelEl.textContent = `① 現在表示中の【災歯${currentSheetTab}】のみ出力（全${pCnt}頁）`;
+      }
+
+      const bothLabelEl = document.getElementById('print-opt-both-label');
+      if (bothLabelEl) {
+        bothLabelEl.textContent = `② 【災歯2-2】と【災歯2-3】を両方まとめて一括出力（計${p22 + p23}頁）`;
+      }
+
+      const backdrop = document.getElementById('print-modal-backdrop');
+      if (backdrop) backdrop.classList.add('open');
+    }
+
+    function closePrintModal() {
+      const backdrop = document.getElementById('print-modal-backdrop');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    function executeCurrentSheetPrint() {
+      closePrintModal();
+      setTimeout(() => {
+        handlePrintPreview();
+      }, 50);
+    }
+
+    /* 印刷中のみ 2-2全頁 → 改ページ → 2-3全頁 を展開し、終了後に元の表示へ完全復帰 */
+    function prepareBothSheetsForPrint() {
+      const firstWrapper = document.getElementById('sheet-scale-wrapper');
+      const workspace = document.getElementById('workspace');
+      const pane22 = document.getElementById('pane-2-2');
+      const pane23 = document.getElementById('pane-2-3');
+      if (!firstWrapper || !workspace || !pane22 || !pane23) return;
+
+      workspace.querySelectorAll('.temp-both-print-wrapper').forEach(el => el.remove());
+      isPrintingBothSheets = true;
+
+      /* 1枚目ラッパーに【災歯2-2】（1頁目）を表示 */
+      pane22.classList.add('active');
+      pane23.classList.remove('active');
+
+      /* 【災歯2-3】（1頁目）を一時ラッパーへ複製し、現在の入力値を完全転写 */
+      const clonedPane23 = pane23.cloneNode(true);
+      clonedPane23.removeAttribute('id');
+      clonedPane23.classList.add('active');
+
+      const origFields = pane23.querySelectorAll('input, textarea');
+      const cloneFields = clonedPane23.querySelectorAll('input, textarea');
+      origFields.forEach((origEl, idx) => {
+        if (cloneFields[idx]) {
+          cloneFields[idx].value = origEl.value;
+        }
+      });
+
+      const sheetDiv = document.createElement('div');
+      sheetDiv.className = 'a4-landscape-sheet';
+      sheetDiv.appendChild(clonedPane23);
+
+      const tempWrapper23 = document.createElement('div');
+      tempWrapper23.className = 'sheet-scale-wrapper temp-both-print-wrapper';
+      tempWrapper23.appendChild(sheetDiv);
+
+      /* 2-2全ページの直後（2-3の2頁目があればその直前）へ挿入 */
+      const firstExtra23 = workspace.querySelector('.extra-page-wrapper[data-sheet-type="2-3"]');
+      if (firstExtra23) {
+        firstExtra23.insertAdjacentElement('beforebegin', tempWrapper23);
+      } else {
+        workspace.appendChild(tempWrapper23);
+      }
+
+      /* 2-2・2-3すべての追加ページを一時表示 */
+      workspace.querySelectorAll('.extra-page-wrapper').forEach(w => {
+        w.classList.remove('hidden-pane-page');
+      });
+
+      /* 非表示だったページも含めてスケールと自動文字縮小を再適用 */
+      renderScale(currentScale);
+      fitAllOverlayFields();
+
+      /* 連続改ページ設定（最終ページのみ改ページなし） */
+      const allWrappers = Array.from(workspace.querySelectorAll('.sheet-scale-wrapper'));
+      allWrappers.forEach((w, idx) => {
+        w.classList.remove('print-page-break', 'print-last-page');
+        if (idx < allWrappers.length - 1) {
+          w.classList.add('print-page-break');
+        } else {
+          w.classList.add('print-last-page');
+        }
+      });
+    }
+
+    function cleanupBothSheetsPrint() {
+      if (!isPrintingBothSheets) return;
+      isPrintingBothSheets = false;
+
+      const workspace = document.getElementById('workspace');
+      if (workspace) {
+        workspace.querySelectorAll('.temp-both-print-wrapper').forEach(el => el.remove());
+      }
+
+      const pane22 = document.getElementById('pane-2-2');
+      const pane23 = document.getElementById('pane-2-3');
+      if (pane22) pane22.classList.toggle('active', currentSheetTab === '2-2');
+      if (pane23) pane23.classList.toggle('active', currentSheetTab === '2-3');
+
+      syncExtraPagesVisibility();
+      renderScale(currentScale);
+      fitAllOverlayFields();
+    }
+
+    function executeBothSheetsPrint() {
+      closePrintModal();
+      closeEvalPicker();
+      prepareBothSheetsForPrint();
+      document.title = buildAutoPrintFilename(true);
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    function handlePrintPreview() {
+      cleanupBothSheetsPrint();
+      closeEvalPicker();
+      syncExtraPagesVisibility();
+      fitAllOverlayFields();
+      document.title = buildAutoPrintFilename(false);
+      window.print();
+    }
+
     window.addEventListener('resize', () => {
       closeEvalPicker();
       updateAutoFit();
@@ -5806,8 +6130,18 @@
     });
     window.addEventListener('beforeprint', () => {
       closeEvalPicker();
-      syncExtraPagesVisibility();
-      fitAllOverlayFields();
+      if (isPrintingBothSheets) {
+        fitAllOverlayFields();
+        document.title = buildAutoPrintFilename(true);
+      } else {
+        syncExtraPagesVisibility();
+        fitAllOverlayFields();
+        document.title = buildAutoPrintFilename(false);
+      }
+    });
+    window.addEventListener('afterprint', () => {
+      cleanupBothSheetsPrint();
+      document.title = ORIGINAL_DOC_TITLE;
     });
     window.onload = function () {
       applyGuidesUI(true);
