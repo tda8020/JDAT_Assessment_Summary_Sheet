@@ -1,3 +1,8 @@
+
+
+
+HTML のアイコン
+2_2_2_3_complete
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -48,15 +53,15 @@
     }
 
     .toolbar-inner {
-      max-width: 1360px;
+      max-width: 1480px;
       margin: 0 auto;
       padding: 6px 12px;
-      min-height: 50px;
+      min-height: 48px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px 10px;
     }
 
     .toolbar-left {
@@ -100,19 +105,35 @@
     .step-badge {
       padding: 2px 8px;
       border-radius: 4px;
-      background-color: rgba(56, 189, 248, 0.18);
-      border: 1px solid #0284c7;
-      color: #bae6fd;
+      background-color: rgba(148, 163, 184, 0.14);
+      border: 1px solid #475569;
+      color: #cbd5e1;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
+      letter-spacing: 0.2px;
     }
 
     .toolbar-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 6px 8px;
+    }
+
+    .tb-cluster {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tb-sep {
+      width: 1px;
+      height: 20px;
+      background-color: #334155;
+      margin: 0 1px;
+      flex-shrink: 0;
     }
 
     .btn-fit {
@@ -122,6 +143,7 @@
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
+      white-space: nowrap;
       font-family: inherit;
     }
     .btn-fit.active {
@@ -185,6 +207,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       font-family: inherit;
     }
     .btn-print:hover {
@@ -528,20 +551,21 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 4px;
-      border: 1px solid #f59e0b;
-      background-color: #f59e0b;
-      color: #020617;
-      font-size: 12px;
+      border: 1px solid #d97706;
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       font-family: inherit;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .btn-sample-20:hover {
-      background-color: #fbbf24;
+      background-color: #d97706;
+      color: #ffffff;
     }
 
     .csv-count-badge {
@@ -1987,6 +2011,415 @@
       border: none;
     }
 
+    /* Step 5-3a：「📊 集計・報告」ボタン＆右側スライドパネル（非印刷・表レイアウト非干渉） */
+    .btn-stats-drawer {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1px solid #38bdf8;
+      background-color: rgba(14, 165, 233, 0.22);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-stats-drawer:hover {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    #stats-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background-color: rgba(2, 6, 23, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #stats-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #stats-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      width: 460px;
+      max-width: 94vw;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border-left: 1px solid #334155;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    #stats-drawer.open {
+      transform: translateX(0);
+    }
+
+    .stats-scope-banner {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .stats-scope-banner.filtering {
+      border-color: #38bdf8;
+      background-color: rgba(2, 132, 199, 0.16);
+      color: #e0f2fe;
+    }
+
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .stats-kpi-card {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .stats-kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .stats-kpi-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+    .stats-kpi-val .unit {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-left: 2px;
+    }
+    .stats-kpi-sub {
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    .stats-hr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 8px 9px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .stats-hr-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .stats-hr-num {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .stats-eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .stats-eval-table th,
+    .stats-eval-table td {
+      padding: 6px 7px;
+      border-bottom: 1px solid #1e293b;
+      text-align: center;
+    }
+    .stats-eval-table th {
+      background-color: #020617;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 10.5px;
+    }
+    .stats-eval-table td.item-col {
+      text-align: left;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .stats-eval-table tr:last-child td {
+      border-bottom: none;
+    }
+    .stats-pill-cross {
+      display: inline-block;
+      min-width: 24px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      background-color: rgba(220, 38, 38, 0.25);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+    .stats-pill-cross.zero {
+      background-color: transparent;
+      border-color: transparent;
+      color: #64748b;
+      font-weight: 400;
+    }
+    .stats-pill-tri {
+      display: inline-block;
+      min-width: 24px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      background-color: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+    }
+    .stats-pill-tri.zero {
+      background-color: transparent;
+      border-color: transparent;
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    .stats-prio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .stats-prio-card {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-left: 3px solid #f59e0b;
+      border-radius: 5px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stats-prio-card.urgent {
+      border-left-color: #ef4444;
+    }
+    .stats-prio-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .stats-prio-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: break-all;
+    }
+    .stats-prio-meta {
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stats-prio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .stats-tag-cross {
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      background-color: rgba(220, 38, 38, 0.25);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+    .stats-tag-tri {
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      background-color: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+    }
+    .stats-prio-note {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.38;
+      word-break: break-all;
+    }
+
+    /* Step 5-3b：本部報告用サマリーテキストエリア（非印刷・表レイアウト非干渉） */
+    .stats-report-textarea {
+      width: 100%;
+      min-height: 196px;
+      padding: 9px 10px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      background-color: #020617;
+      color: #f8fafc;
+      font-size: 11.5px;
+      line-height: 1.52;
+      font-family: 'Meiryo', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      resize: vertical;
+      outline: none;
+    }
+    .stats-report-textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    /* Step 5-4a：「？ 操作説明」ヘルプボタン＆右側スライドパネル（非印刷・表レイアウト非干渉） */
+    .btn-help {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid #64748b;
+      background-color: #1e293b;
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-help:hover {
+      background-color: #334155;
+      border-color: #94a3b8;
+      color: #ffffff;
+    }
+
+    #help-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background-color: rgba(2, 6, 23, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #help-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #help-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      width: 460px;
+      max-width: 94vw;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border-left: 1px solid #334155;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    #help-drawer.open {
+      transform: translateX(0);
+    }
+
+    .help-step-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+      line-height: 1.52;
+      color: #cbd5e1;
+    }
+    .help-step-list strong {
+      color: #f8fafc;
+    }
+    .help-key-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background-color: #0f172a;
+      border: 1px solid #475569;
+      color: #7dd3fc;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .help-tip-note {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-left: 3px solid #38bdf8;
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-size: 11px;
+      line-height: 1.48;
+      color: #bae6fd;
+    }
+
+    /* Step 5-4b：ノートPC（1280〜1400px）・タブレット画面幅向けのツールバー最適化（非印刷・表レイアウト非干渉） */
+    @media screen and (max-width: 1420px) {
+      .toolbar-inner {
+        padding: 5px 10px;
+        gap: 5px 8px;
+      }
+      .btn-sheet-tab,
+      .btn-csv-drawer,
+      .btn-sheets-drawer,
+      .btn-stats-drawer,
+      .btn-sample-20,
+      .btn-sub,
+      .btn-fit,
+      .btn-print,
+      .btn-help {
+        font-size: 11.5px;
+        padding: 4px 8px;
+      }
+      .tb-sep {
+        display: none;
+      }
+    }
+
+    @media screen and (max-width: 960px) {
+      .toolbar-left,
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .toolbar-right {
+        justify-content: flex-start;
+      }
+    }
+
     /* 印刷時はツールバー・余白・縮小を解除してA4横でページごとに厳密出力（1ページ〜複数ページ両対応） */
     @media print {
       .ov-input,
@@ -2003,6 +2436,10 @@
       #csv-drawer,
       #sheets-backdrop,
       #sheets-drawer,
+      #stats-backdrop,
+      #stats-drawer,
+      #help-backdrop,
+      #help-drawer,
       #print-modal-backdrop,
       .extra-page-wrapper.hidden-pane-page {
         display: none !important;
@@ -2061,7 +2498,7 @@
 </head>
 <body>
 
-  <!-- 上部ツールバー -->
+  <!-- 上部ツールバー（本番完成版） -->
   <header id="toolbar">
     <div class="toolbar-inner">
       <div class="toolbar-left">
@@ -2073,67 +2510,87 @@
             📊 災歯2-3（総括表＜概観版＞）
           </button>
         </div>
-        <span class="step-badge">Step 5-1c：2-2・2-3 一括印刷・PDF出力対応</span>
+        <span class="step-badge" title="日本歯科医師会統一版Ver5.0（2025.11）様式準拠・完全オフライン対応">日歯統一版Ver5.0</span>
       </div>
 
       <div class="toolbar-right">
-        <button type="button" class="btn-sample-20" onclick="loadSample20Records()" title="動作確認用の避難所アセスメントデータ（20件）を一括入力します">
-          🧪 サンプル20件
-        </button>
+        <!-- データ連携・管理・集計グループ -->
+        <div class="tb-cluster" role="group" aria-label="データ連携と集計">
+          <button type="button" class="btn-csv-drawer" onclick="openCsvDrawer()" title="災歯2-1 CSVの取り込み・避難所や日付での抽出・並び替え・Excel用CSV出力パネルを開きます">
+            <span>📂 CSV取込・抽出・並替</span>
+            <span id="csv-record-badge" class="csv-count-badge">0</span>
+          </button>
 
-        <button type="button" class="btn-csv-drawer" onclick="openCsvDrawer()" title="災歯2-1 CSVの取り込み・避難所や日付での抽出・並び替え・行管理パネルを開きます">
-          <span>📂 CSV取込・抽出・並替</span>
-          <span id="csv-record-badge" class="csv-count-badge">0</span>
-        </button>
+          <button type="button" class="btn-sheets-drawer" onclick="openSheetsDrawer()" title="現在の総括表の状態を保存したり、過去に保存した状態（履歴・別条件）を呼び出します">
+            <span>🗂️ シート管理</span>
+            <span id="saved-sheets-badge" class="sheets-count-badge">0</span>
+          </button>
 
-        <button type="button" class="btn-sheets-drawer" onclick="openSheetsDrawer()" title="現在の総括表の状態を保存したり、過去に保存した状態（履歴・別条件）を呼び出します">
-          <span>🗂️ シート管理</span>
-          <span id="saved-sheets-badge" class="sheets-count-badge">0</span>
-        </button>
+          <button type="button" class="btn-stats-drawer" onclick="openStatsDrawer()" title="現在表示中の表データから対象施設数・人数合計・×△評価数・本部報告文を自動生成します">
+            <span>📊 集計・報告</span>
+          </button>
 
-        <div class="page-ctrl-group" aria-label="ページ管理">
-          <span id="page-count-indicator" class="page-indicator-label">全1頁</span>
-          <button type="button" class="btn-page-ctrl" onclick="addManualSummaryPage()" title="現在表示中の様式に次ページ（白紙）を追加します">＋頁追加</button>
-          <button type="button" id="btn-remove-last-page" class="btn-page-ctrl" onclick="requestRemoveLastPage()" title="現在表示中の様式の最終ページを削除します" disabled>－最終頁</button>
-        </div>
-        <div id="page-del-confirm-box" class="confirm-inline" role="region" aria-label="最終ページ削除の確認">
-          <span id="page-del-confirm-msg">最終頁を削除しますか？</span>
-          <button type="button" class="btn-confirm-yes" onclick="confirmRemoveLastPage()">削除</button>
-          <button type="button" class="btn-confirm-no" onclick="showPageDeleteConfirm(false)">戻す</button>
+          <button type="button" class="btn-sample-20" onclick="loadSample20Records()" title="動作確認・研修用の避難所アセスメントデータ（20件）を一括入力します">
+            🧪 サンプル20件
+          </button>
         </div>
 
-        <div class="ink-color-group" title="入力文字の色を変更（印刷にも反映）">
-          <span class="ink-label">記入色</span>
-          <button type="button" class="ink-swatch active" data-ink="#000000" style="background-color: #000000;" onclick="setInkColor('#000000')" title="黒" aria-label="記入色を黒にする"></button>
-          <button type="button" class="ink-swatch" data-ink="#1d4ed8" style="background-color: #1d4ed8;" onclick="setInkColor('#1d4ed8')" title="青（ボールペン色）" aria-label="記入色を青にする"></button>
-          <button type="button" class="ink-swatch" data-ink="#dc2626" style="background-color: #dc2626;" onclick="setInkColor('#dc2626')" title="赤" aria-label="記入色を赤にする"></button>
-          <input type="color" id="custom-ink-picker" class="ink-custom-input" value="#000000" oninput="setInkColor(this.value, true)" title="任意の色を選択" aria-label="任意の記入色を選択">
+        <span class="tb-sep" aria-hidden="true"></span>
+
+        <!-- ページ追加・記入補助グループ -->
+        <div class="tb-cluster" role="group" aria-label="ページ管理と記入補助">
+          <div class="page-ctrl-group" aria-label="ページ管理">
+            <span id="page-count-indicator" class="page-indicator-label">全1頁</span>
+            <button type="button" class="btn-page-ctrl" onclick="addManualSummaryPage()" title="現在表示中の様式に次ページ（白紙）を追加します">＋頁追加</button>
+            <button type="button" id="btn-remove-last-page" class="btn-page-ctrl" onclick="requestRemoveLastPage()" title="現在表示中の様式の最終ページを削除します" disabled>－最終頁</button>
+          </div>
+          <div id="page-del-confirm-box" class="confirm-inline" role="region" aria-label="最終ページ削除の確認">
+            <span id="page-del-confirm-msg">最終頁を削除しますか？</span>
+            <button type="button" class="btn-confirm-yes" onclick="confirmRemoveLastPage()">削除</button>
+            <button type="button" class="btn-confirm-no" onclick="showPageDeleteConfirm(false)">戻す</button>
+          </div>
+
+          <div class="ink-color-group" title="入力文字の色を変更（印刷にも反映）">
+            <span class="ink-label">記入色</span>
+            <button type="button" class="ink-swatch active" data-ink="#000000" style="background-color: #000000;" onclick="setInkColor('#000000')" title="黒" aria-label="記入色を黒にする"></button>
+            <button type="button" class="ink-swatch" data-ink="#1d4ed8" style="background-color: #1d4ed8;" onclick="setInkColor('#1d4ed8')" title="青（ボールペン色）" aria-label="記入色を青にする"></button>
+            <button type="button" class="ink-swatch" data-ink="#dc2626" style="background-color: #dc2626;" onclick="setInkColor('#dc2626')" title="赤" aria-label="記入色を赤にする"></button>
+            <input type="color" id="custom-ink-picker" class="ink-custom-input" value="#000000" oninput="setInkColor(this.value, true)" title="任意の色を選択" aria-label="任意の記入色を選択">
+          </div>
+
+          <button type="button" id="btn-guide" class="btn-sub guide-on" onclick="toggleGuides()" title="入力欄の淡色ガイド表示を切り替え（印刷時は自動で消えます）">
+            入力ガイド: ON
+          </button>
+
+          <button type="button" id="btn-clear-trigger" class="btn-sub" onclick="showClearConfirm(true)" title="2-2・2-3すべての入力内容を消去">
+            クリア
+          </button>
+          <div id="clear-confirm-box" class="confirm-inline" role="region" aria-label="全消去の確認">
+            <span>全消去しますか？</span>
+            <button type="button" class="btn-confirm-yes" onclick="clearAllSummaryFields()">消去</button>
+            <button type="button" class="btn-confirm-no" onclick="showClearConfirm(false)">戻す</button>
+          </div>
         </div>
 
-        <button type="button" id="btn-guide" class="btn-sub guide-on" onclick="toggleGuides()" title="入力欄の淡色ガイド表示を切り替え（印刷時は自動で消えます）">
-          入力ガイド: ON
-        </button>
+        <span class="tb-sep" aria-hidden="true"></span>
 
-        <button type="button" id="btn-clear-trigger" class="btn-sub" onclick="showClearConfirm(true)" title="2-2・2-3すべての入力内容を消去">
-          クリア
-        </button>
-        <div id="clear-confirm-box" class="confirm-inline" role="region" aria-label="全消去の確認">
-          <span>全消去しますか？</span>
-          <button type="button" class="btn-confirm-yes" onclick="clearAllSummaryFields()">消去</button>
-          <button type="button" class="btn-confirm-no" onclick="showClearConfirm(false)">戻す</button>
+        <!-- 表示倍率・印刷出力・操作説明グループ -->
+        <div class="tb-cluster" role="group" aria-label="表示倍率と印刷出力">
+          <button type="button" id="btn-fit" class="btn-fit active" onclick="enableAutoFit()" title="ウィンドウ幅に合わせてシートを自動縮小・フィット表示します">
+            画面幅に自動フィット
+          </button>
+          <div class="zoom-group">
+            <button type="button" class="btn-zoom" onclick="stepZoom(-0.1)" title="縮小">－</button>
+            <button type="button" id="zoom-indicator" class="btn-zoom-val" onclick="setExactZoom(1)" title="100%表示">100%</button>
+            <button type="button" class="btn-zoom" onclick="stepZoom(0.1)" title="拡大">＋</button>
+          </div>
+          <button type="button" class="btn-print" onclick="openPrintModal()" title="A4横での印刷またはPDF保存モーダルを開きます">
+            🖨️ 印刷 / PDF出力
+          </button>
+          <button type="button" class="btn-help" onclick="openHelpDrawer()" title="操作説明・手順ガイドを開きます" aria-label="操作説明を開く">
+            ？ 操作説明
+          </button>
         </div>
-
-        <button type="button" id="btn-fit" class="btn-fit active" onclick="enableAutoFit()">
-          画面幅に自動フィット
-        </button>
-        <div class="zoom-group">
-          <button type="button" class="btn-zoom" onclick="stepZoom(-0.1)" title="縮小">－</button>
-          <button type="button" id="zoom-indicator" class="btn-zoom-val" onclick="setExactZoom(1)" title="100%表示">100%</button>
-          <button type="button" class="btn-zoom" onclick="stepZoom(0.1)" title="拡大">＋</button>
-        </div>
-        <button type="button" class="btn-print" onclick="openPrintModal()">
-          🖨️ 印刷 / PDF出力
-        </button>
       </div>
     </div>
   </header>
@@ -2617,6 +3074,21 @@
           </button>
         </div>
       </section>
+
+      <section class="csv-sec-box">
+        <div class="csv-sec-title">
+          <span>4. 総括表のExcel用CSV書き出し</span>
+        </div>
+        <div class="csv-sec-desc">
+          現在表に入っている全ページのデータ（手修正や抽出後の内容を含む）を、Excelで文字化けせず開けるCSVファイル（BOM付きUTF-8）として保存します。
+        </div>
+        <button type="button" class="csv-action-btn" style="background-color: #0284c7; border-color: #38bdf8; color: #ffffff;" onclick="exportTable22Csv()">
+          📥 【災歯2-2（総括表・全29列）】をCSV出力（Excel用）
+        </button>
+        <button type="button" class="csv-action-btn emerald" onclick="exportTable23Csv()">
+          📥 【災歯2-3（概観版・全11列）】をCSV出力（Excel用）
+        </button>
+      </section>
     </div>
   </aside>
 
@@ -2691,6 +3163,84 @@
           </button>
         </div>
         <input type="file" id="summary-json-file-input" accept=".json,application/json" style="display: none;" onchange="handleImportSummaryJson(event)">
+      </section>
+    </div>
+  </aside>
+
+  <!-- Step 5-3a：全体集計サマリースライドパネル（非印刷・表レイアウト非干渉） -->
+  <div id="stats-backdrop" onclick="closeStatsDrawer()" aria-hidden="true"></div>
+  <aside id="stats-drawer" role="dialog" aria-modal="true" aria-labelledby="stats-drawer-title">
+    <div class="csv-drawer-header">
+      <div id="stats-drawer-title" class="csv-drawer-title">📊 全体集計サマリー ＆ 本部報告文</div>
+      <button type="button" class="csv-drawer-close" onclick="closeStatsDrawer()" title="閉じる" aria-label="閉じる">×</button>
+    </div>
+    <div id="stats-drawer-body" class="csv-drawer-body"></div>
+  </aside>
+
+  <!-- Step 5-4a：操作説明ヘルプスライドパネル（非印刷・表レイアウト非干渉） -->
+  <div id="help-backdrop" onclick="closeHelpDrawer()" aria-hidden="true"></div>
+  <aside id="help-drawer" role="dialog" aria-modal="true" aria-labelledby="help-drawer-title">
+    <div class="csv-drawer-header">
+      <div id="help-drawer-title" class="csv-drawer-title">❓ 操作説明・手順ガイド（災歯2-2・2-3）</div>
+      <button type="button" class="csv-drawer-close" onclick="closeHelpDrawer()" title="閉じる" aria-label="閉じる">×</button>
+    </div>
+    <div class="csv-drawer-body">
+      <section class="csv-sec-box">
+        <div class="csv-sec-title">
+          <span>1. 様式の切替・直接入力・自動保存</span>
+        </div>
+        <ul class="help-step-list">
+          <li>左上のタブで <span class="help-key-badge">📋 災歯2-2（総括表・詳細29列）</span> と <span class="help-key-badge">📊 災歯2-3（概観版・11列）</span> をいつでも切り替えられます。</li>
+          <li>最上段ヘッダー（実施期間・作成者・市町村名・作成日）は <strong>2-2 ⇔ 2-3 間で自動双方向同期</strong> されます。</li>
+          <li>各セルをクリックすると直接編集でき、文字数が多い場合は枠を崩さず自動で文字が縮小されます。【災歯2-3】の評価欄ではクリックで <strong>評価記号（◎ ○ △ × －）</strong> をワンタップ選択できます。</li>
+          <li>入力内容はブラウザ内（オフライン動作）に自動保存されます。</li>
+        </ul>
+      </section>
+
+      <section class="csv-sec-box">
+        <div class="csv-sec-title">
+          <span>2. 災歯2-1 CSV統合・並び替え・Excel出力</span>
+        </div>
+        <ul class="help-step-list">
+          <li><span class="help-key-badge">📂 CSV取込・抽出・並替</span> から、「災歯2-1」アプリで出力した <strong>まとめCSV</strong> や各巡回班の <strong>個別避難所CSV（複数同時選択・ドラッグ＆ドロップ可）</strong> を取り込めます。</li>
+          <li>1ページ上限（災歯2-2：25件／災歯2-3：27件）を超える場合は <strong>2ページ目以降を自動生成</strong> して連番反映します（手動での「＋頁追加」も可能）。</li>
+          <li><strong>支援優先度順（×・△が多い順）</strong> や避難所名順・評価月日順での並び替え、<strong>同一避難所の古いデータを除外（最新のみ残す）</strong> 整理がワンクリックで行えます。</li>
+          <li>パネル下部の「4. 総括表のExcel用CSV書き出し」から、【災歯2-2】【災歯2-3】を文字化けしないExcel用CSVとして出力できます。</li>
+        </ul>
+      </section>
+
+      <section class="csv-sec-box">
+        <div class="csv-sec-title">
+          <span>3. 複数選択による抽出フィルタ（非破壊）</span>
+        </div>
+        <ul class="help-step-list">
+          <li>CSVパネル内の「🔍 条件抽出」で、<strong>避難所名</strong> や <strong>評価月日</strong> を複数チェック（またはキーワード入力）すると、条件に一致する行だけを総括表へ抽出表示できます。</li>
+          <li>元の取り込みデータは消えずに保持されているため、<span class="help-key-badge">✕ 抽出解除（全件表示）</span> を押すだけでいつでも全件表示に戻せます。</li>
+        </ul>
+      </section>
+
+      <section class="csv-sec-box">
+        <div class="csv-sec-title">
+          <span>4. シート管理 ＆ 全体集計・本部報告文</span>
+        </div>
+        <ul class="help-step-list">
+          <li><span class="help-key-badge">🗂️ シート管理</span> では、「第1回集計」「〇〇地区のみ抽出」など複数の状態を名前付きでスナップショット保存・呼び出しできます。別端末への引き継ぎ用に <strong>.jsonファイル保存／復元</strong> も可能です。</li>
+          <li><span class="help-key-badge">📊 集計・報告</span> では、現在表示中の表データに連動して施設数・人数・×△件数・優先支援候補を自動集計し、メールやチャットにそのまま貼れる <strong>本部報告用サマリー文のコピー／.txt保存</strong> が行えます。</li>
+        </ul>
+      </section>
+
+      <section class="csv-sec-box">
+        <div class="csv-sec-title">
+          <span>5. A4横 印刷 ／ PDF保存の手順</span>
+        </div>
+        <ul class="help-step-list">
+          <li><span class="help-key-badge">🖨️ 印刷 / PDF出力</span> を押すと、<strong>① 現在表示中の様式のみ出力</strong> または <strong>② 災歯2-2 と 災歯2-3 を両方まとめて一括出力</strong> を選べます。</li>
+          <li>PDF保存時は <code>災歯2-3_市町村名_YYYYMMDD.pdf</code> のようなファイル名が自動でセットされます。</li>
+        </ul>
+        <div class="help-tip-note">
+          💡 <strong>きれいに印刷・PDF化するコツ</strong><br>
+          ブラウザ印刷画面で「送信先：<strong>PDFに保存</strong>（またはプリンタ）」「用紙：<strong>A4・横</strong>」「詳細設定 → <strong>背景のグラフィック：オン（チェック）</strong>」を選択すると、見出しの水色背景や罫線を含めて原本通りに美しく出力されます。
+        </div>
       </section>
     </div>
   </aside>
@@ -3167,6 +3717,8 @@
        ========================================================= */
     function openCsvDrawer() {
       closeSheetsDrawer();
+      closeStatsDrawer();
+      closeHelpDrawer();
       closeEvalPicker();
       showClearConfirm(false);
       showPageDeleteConfirm(false);
@@ -3189,6 +3741,8 @@
        ========================================================= */
     function openSheetsDrawer() {
       closeCsvDrawer();
+      closeStatsDrawer();
+      closeHelpDrawer();
       closeEvalPicker();
       showClearConfirm(false);
       showPageDeleteConfirm(false);
@@ -3470,6 +4024,7 @@
       fitAllOverlayFields();
       showBlankSheetConfirm(false);
       renderSavedSheetsDrawer(true);
+      if (typeof refreshStatsDrawerIfOpen === 'function') refreshStatsDrawerIfOpen();
       showToast('新規の白紙シートを作成しました（保存済み一覧からいつでも過去の状態を呼び出せます）');
     }
 
@@ -5427,6 +5982,9 @@
       } catch (e) {
         // localStorage制限環境でも動作継続
       }
+      if (typeof refreshStatsDrawerIfOpen === 'function') {
+        refreshStatsDrawerIfOpen();
+      }
     }
 
     function applySummaryState(state) {
@@ -5519,6 +6077,7 @@
 
       fitAllOverlayFields();
       showClearConfirm(false);
+      if (typeof refreshStatsDrawerIfOpen === 'function') refreshStatsDrawerIfOpen();
       showToast('すべての入力内容を消去しました');
     }
 
@@ -5765,6 +6324,8 @@
           closeEvalPicker();
           closeCsvDrawer();
           closeSheetsDrawer();
+          closeStatsDrawer();
+          closeHelpDrawer();
           closePrintModal();
         }
       });
@@ -5976,6 +6537,8 @@
       closeEvalPicker();
       closeCsvDrawer();
       closeSheetsDrawer();
+      closeStatsDrawer();
+      closeHelpDrawer();
       showClearConfirm(false);
       showPageDeleteConfirm(false);
       fitAllOverlayFields();
@@ -6121,6 +6684,797 @@
       fitAllOverlayFields();
       document.title = buildAutoPrintFilename(false);
       window.print();
+    }
+
+    /* =========================================================
+       Step 5-2a & 5-2b：総括表のExcel用CSVエクスポート共通関数 ＆ 【災歯2-2】【災歯2-3】CSV出力
+       ========================================================= */
+    function escapeCsvCell(val, preventExcelDate = false) {
+      const str = String(val ?? '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      if (preventExcelDate && /^\d{1,2}\/\d{1,2}$/.test(str.trim())) {
+        return `="${str.trim().replace(/"/g, '""')}"`;
+      }
+      if (/[",\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function buildExportMetaHeaderRows(sheetTitle, stateMeta) {
+      const m = stateMeta || {};
+      const periodStart = (m.start_yy || m.start_mm || m.start_dd)
+        ? `20${m.start_yy || ''}年${m.start_mm || ''}月${m.start_dd || ''}日`
+        : '';
+      const periodEnd = (m.end_yy || m.end_mm || m.end_dd)
+        ? `20${m.end_yy || ''}年${m.end_mm || ''}月${m.end_dd || ''}日`
+        : '';
+      const periodStr = (periodStart || periodEnd) ? `${periodStart}～${periodEnd}` : '';
+
+      const createdStr = (m.created_yy || m.created_mm || m.created_dd)
+        ? `20${m.created_yy || ''}年${m.created_mm || ''}月${m.created_dd || ''}日`
+        : '';
+
+      const authorStr = m.author_name
+        ? (m.author_org ? `${m.author_name}（${m.author_org}）` : m.author_name)
+        : (m.author_org ? `（${m.author_org}）` : '');
+
+      return [
+        [sheetTitle],
+        ['市町村名', m.municipality || '', '作成年月日', createdStr, 'アセスメント実施年月日', periodStr, '作成者氏名（所属名）', authorStr],
+        []
+      ];
+    }
+
+    function downloadBomUtf8Csv(rowsArray, filename) {
+      const csvLines = rowsArray.map(cols =>
+        cols.map(cell => {
+          if (cell && typeof cell === 'object' && cell.__rawCsv !== undefined) {
+            return cell.__rawCsv;
+          }
+          return escapeCsvCell(cell, false);
+        }).join(',')
+      );
+      const bom = '\uFEFF';
+      const csvContent = bom + csvLines.join('\r\n') + '\r\n';
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildSummaryCsvFilename(sheetCode) {
+      const prevTab = currentSheetTab;
+      currentSheetTab = sheetCode === '災歯2-2' ? '2-2' : '2-3';
+      const base = buildAutoPrintFilename(false);
+      currentSheetTab = prevTab;
+      return `${base}.csv`;
+    }
+
+    function exportTable22Csv() {
+      const state = collectSummaryState();
+      const rowsMap = state.rows22 || {};
+      const totalCapacity = (state.pages22 || 1) * ROWS_PER_PAGE_22;
+
+      let lastFilledRow = 0;
+      for (let r = 1; r <= totalCapacity; r++) {
+        const rowObj = rowsMap[String(r)];
+        if (rowObj && Object.values(rowObj).some(v => String(v || '').trim() !== '')) {
+          lastFilledRow = r;
+        }
+      }
+
+      if (lastFilledRow === 0) {
+        showToast('【災歯2-2】に出力するデータがありません', true);
+        return;
+      }
+
+      const csvRows = [
+        ...buildExportMetaHeaderRows('【災歯2-2】施設・避難所等 歯科口腔保健 ラピッドアセスメントシート 総括表', state.meta),
+        [
+          'No',
+          '避難所等の名称',
+          '評価月日',
+          '避難者等の人数(人)',
+          'ハイリスク者_a_乳幼児(就学前)',
+          'ハイリスク者_b_妊婦',
+          'ハイリスク者_c_高齢者(75歳以上)',
+          'ハイリスク者_d_障害児者・要介護者',
+          '(1)Q1_歯科診療所・救護所など',
+          '(1)Q2_巡回歯科チーム',
+          '(2)Q3_歯磨き用の水',
+          '(2)Q4_歯磨き等の場所',
+          '(3)Q5_歯ブラシ(成人用)',
+          '(3)Q6_歯ブラシ(乳幼児用)',
+          '(3)Q7_歯磨き剤',
+          '(3)Q8_うがい用コップ',
+          '(3)Q9_義歯洗浄剤',
+          '(3)Q10_義歯ケース',
+          '(4)Q11_歯磨き',
+          '(4)Q12_義歯清掃',
+          '(4)Q13_乳幼児の介助',
+          '(4)Q14_障害児者・要介護者の介助',
+          '(5)Q15_痛みがある者',
+          '(5)Q16_Q15がある場合の人数',
+          '(5)Q17_義歯紛失や義歯破損',
+          '(5)Q18_Q17がある場合の人数',
+          '(5)Q19_食事等で不自由な者',
+          '(5)Q20_Q19がある場合の人数',
+          'その他の問題・特記事項'
+        ]
+      ];
+
+      for (let r = 1; r <= lastFilledRow; r++) {
+        const d = rowsMap[String(r)] || {};
+        csvRows.push([
+          String(r),
+          d.shelter_name || '',
+          { __rawCsv: escapeCsvCell(d.eval_md || '', true) },
+          d.evacuee_count || '',
+          d.hr_a || '',
+          d.hr_b || '',
+          d.hr_c || '',
+          d.hr_d || '',
+          d.q1 || '',
+          d.q2 || '',
+          d.q3 || '',
+          d.q4 || '',
+          d.q5 || '',
+          d.q6 || '',
+          d.q7 || '',
+          d.q8 || '',
+          d.q9 || '',
+          d.q10 || '',
+          d.q11 || '',
+          d.q12 || '',
+          d.q13 || '',
+          d.q14 || '',
+          d.q15 || '',
+          d.q16 || '',
+          d.q17 || '',
+          d.q18 || '',
+          d.q19 || '',
+          d.q20 || '',
+          d.remarks || ''
+        ]);
+      }
+
+      const filename = buildSummaryCsvFilename('災歯2-2');
+      downloadBomUtf8Csv(csvRows, filename);
+      showToast(`【災歯2-2】全${lastFilledRow}行（全29列）をCSV出力しました`);
+    }
+
+    function exportTable23Csv() {
+      const state = collectSummaryState();
+      const rowsMap = state.rows23 || {};
+      const totalCapacity = (state.pages23 || 1) * ROWS_PER_PAGE_23;
+
+      let lastFilledRow = 0;
+      for (let r = 1; r <= totalCapacity; r++) {
+        const rowObj = rowsMap[String(r)];
+        if (rowObj && Object.values(rowObj).some(v => String(v || '').trim() !== '')) {
+          lastFilledRow = r;
+        }
+      }
+
+      if (lastFilledRow === 0) {
+        showToast('【災歯2-3】に出力するデータがありません', true);
+        return;
+      }
+
+      const csvRows = [
+        ...buildExportMetaHeaderRows('【災歯2-3】施設・避難所等 歯科口腔保健 ラピッドアセスメントシート 総括表<概観版>', state.meta),
+        [
+          'No',
+          '避難所等の名称',
+          '評価月日',
+          '避難者等の人数',
+          'ハイリスク者（特に口腔衛生に配慮が必要な人数）',
+          '(1)専門支援（歯科保健医療の確保）',
+          '(2)環境（口腔清掃等の環境）',
+          '(3)用具（口腔清掃用具等の確保）',
+          '(4)清掃行動（口腔清掃状況）',
+          '(5)症状（歯や口の訴え・異常）',
+          'その他の問題・特記事項'
+        ]
+      ];
+
+      for (let r = 1; r <= lastFilledRow; r++) {
+        const d = rowsMap[String(r)] || {};
+        csvRows.push([
+          String(r),
+          d.shelter_name || '',
+          { __rawCsv: escapeCsvCell(d.eval_md || '', true) },
+          d.evacuee_count || '',
+          d.high_risk || '',
+          d.eval_1 || '',
+          d.eval_2 || '',
+          d.eval_3 || '',
+          d.eval_4 || '',
+          d.eval_5 || '',
+          d.remarks || ''
+        ]);
+      }
+
+      const filename = buildSummaryCsvFilename('災歯2-3');
+      downloadBomUtf8Csv(csvRows, filename);
+      showToast(`【災歯2-3】全${lastFilledRow}行をCSV出力しました`);
+    }
+
+    /* =========================================================
+       Step 5-3a & 5-3b：「📊 集計・報告」スライドパネル ＆ 本部報告用サマリーテキスト生成
+       ========================================================= */
+    function openStatsDrawer() {
+      closeCsvDrawer();
+      closeSheetsDrawer();
+      closeHelpDrawer();
+      closeEvalPicker();
+      closePrintModal();
+      showClearConfirm(false);
+      showPageDeleteConfirm(false);
+      renderStatsDrawer();
+      const drawer = document.getElementById('stats-drawer');
+      const backdrop = document.getElementById('stats-backdrop');
+      if (drawer) drawer.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+    }
+
+    function closeStatsDrawer() {
+      const drawer = document.getElementById('stats-drawer');
+      const backdrop = document.getElementById('stats-backdrop');
+      if (drawer) drawer.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    function refreshStatsDrawerIfOpen() {
+      const drawer = document.getElementById('stats-drawer');
+      if (drawer && drawer.classList.contains('open')) {
+        renderStatsDrawer();
+      }
+    }
+
+    function parseHighRiskToken(raw) {
+      const s = toHalfWidthDigits(raw);
+      if (!s) return { type: 'empty', num: 0 };
+      if (s.includes('不明')) return { type: 'unknown', num: 0 };
+      if (s.includes('%')) return { type: 'percent', num: 0, raw: s };
+      const m = s.match(/\d+/);
+      if (m) return { type: 'count', num: parseInt(m[0], 10) };
+      return { type: 'other', num: 0 };
+    }
+
+    function computeSummaryStats() {
+      const state = collectSummaryState();
+      const rows22 = state.rows22 || {};
+      const rows23 = state.rows23 || {};
+      const maxCap = Math.max(
+        (state.pages22 || 1) * ROWS_PER_PAGE_22,
+        (state.pages23 || 1) * ROWS_PER_PAGE_23
+      );
+
+      const evalDefs = [
+        { key: 'eval_1', shortLabel: '(1)専門支援', fullLabel: '(1)専門支援（歯科保健医療の確保）' },
+        { key: 'eval_2', shortLabel: '(2)環境', fullLabel: '(2)環境（口腔清掃等の環境）' },
+        { key: 'eval_3', shortLabel: '(3)用具', fullLabel: '(3)用具（口腔清掃用具等の確保）' },
+        { key: 'eval_4', shortLabel: '(4)清掃行動', fullLabel: '(4)清掃行動（口腔清掃状況）' },
+        { key: 'eval_5', shortLabel: '(5)症状', fullLabel: '(5)症状（歯や口の訴え・異常）' }
+      ];
+
+      const evalCounts = {};
+      evalDefs.forEach(def => {
+        evalCounts[def.key] = { cross: 0, tri: 0, ok: 0, unknown: 0 };
+      });
+
+      let rowCount = 0;
+      const uniqueShelterSet = new Set();
+      let evacueeSum = 0;
+      let evacueeFilledRows = 0;
+
+      let hrA = 0, hrB = 0, hrC = 0, hrD = 0, hrUncat = 0;
+      let hrPercentCells = 0;
+      let hrUnknownCells = 0;
+
+      let symPainSum = 0, symDentureSum = 0, symEatSum = 0;
+      const priorityCandidates = [];
+
+      for (let r = 1; r <= maxCap; r++) {
+        const rk = String(r);
+        const d22 = rows22[rk] || {};
+        const d23 = rows23[rk] || {};
+        const has22 = Object.values(d22).some(v => String(v || '').trim() !== '');
+        const has23 = Object.values(d23).some(v => String(v || '').trim() !== '');
+        if (!has22 && !has23) continue;
+
+        rowCount++;
+        const rawName = (d23.shelter_name || d22.shelter_name || '').replace(/\s+/g, ' ').trim();
+        if (rawName) {
+          uniqueShelterSet.add(rawName.replace(/[\s　]+/g, '').toLowerCase());
+        }
+
+        const evalMd = (d23.eval_md || d22.eval_md || '').trim();
+
+        /* 避難者数集計 */
+        const evacStr = toHalfWidthDigits(d22.evacuee_count || d23.evacuee_count || '');
+        const evacMatch = evacStr.match(/\d+/);
+        let evacNum = 0;
+        if (evacMatch) {
+          evacNum = parseInt(evacMatch[0], 10);
+          evacueeSum += evacNum;
+          evacueeFilledRows++;
+        }
+
+        /* ハイリスク者集計（災歯2-2のa〜d内訳を優先、2-3単体手入力時もフォールバック解析） */
+        const has22Hr = ['hr_a', 'hr_b', 'hr_c', 'hr_d'].some(k => String(d22[k] || '').trim() !== '');
+        if (has22Hr) {
+          const pa = parseHighRiskToken(d22.hr_a);
+          const pb = parseHighRiskToken(d22.hr_b);
+          const pc = parseHighRiskToken(d22.hr_c);
+          const pd = parseHighRiskToken(d22.hr_d);
+          hrA += pa.num;
+          hrB += pb.num;
+          hrC += pc.num;
+          hrD += pd.num;
+          [pa, pb, pc, pd].forEach(p => {
+            if (p.type === 'percent') hrPercentCells++;
+            if (p.type === 'unknown') hrUnknownCells++;
+          });
+        } else if (d23.high_risk && String(d23.high_risk).trim() !== '') {
+          const hr23 = toHalfWidthDigits(d23.high_risk);
+          const plainMatch = hr23.match(/^\s*(?:約)?(\d+)\s*人?\s*$/);
+          if (plainMatch) {
+            hrUncat += parseInt(plainMatch[1], 10);
+          } else {
+            const extractTag = (prefix) => {
+              const regPct = new RegExp(prefix + '\\s*\\d+(?:\\.\\d+)?%');
+              const regUnk = new RegExp(prefix + '\\s*不明');
+              const regNum = new RegExp(prefix + '\\s*(\\d+)(?!%)');
+              if (regPct.test(hr23)) { hrPercentCells++; return 0; }
+              if (regUnk.test(hr23)) { hrUnknownCells++; return 0; }
+              const m = hr23.match(regNum);
+              return m ? parseInt(m[1], 10) : 0;
+            };
+            hrA += extractTag('乳');
+            hrB += extractTag('妊');
+            hrC += extractTag('高');
+            hrD += extractTag('障');
+          }
+        }
+
+        /* 災歯2-2 訴え人数（Q16/Q18/Q20）集計 */
+        const p16 = toHalfWidthDigits(d22.q16 || '').match(/\d+/);
+        const p18 = toHalfWidthDigits(d22.q18 || '').match(/\d+/);
+        const p20 = toHalfWidthDigits(d22.q20 || '').match(/\d+/);
+        if (p16) symPainSum += parseInt(p16[0], 10);
+        if (p18) symDentureSum += parseInt(p18[0], 10);
+        if (p20) symEatSum += parseInt(p20[0], 10);
+
+        /* 項目(1)〜(5) 評価記号集計 ＆ 優先支援候補抽出 */
+        const crossItems = [];
+        const triItems = [];
+
+        evalDefs.forEach(def => {
+          const sym = String(d23[def.key] || '').trim();
+          if (sym === '×' || sym === '✕' || sym === '✖') {
+            evalCounts[def.key].cross++;
+            crossItems.push(def.shortLabel);
+          } else if (sym === '△' || sym === '▲') {
+            evalCounts[def.key].tri++;
+            triItems.push(def.shortLabel);
+          } else if (sym === '◎' || sym === '○' || sym === '〇') {
+            evalCounts[def.key].ok++;
+          } else {
+            evalCounts[def.key].unknown++;
+          }
+        });
+
+        if (crossItems.length > 0 || triItems.length > 0) {
+          priorityCandidates.push({
+            rowNo: r,
+            shelterName: rawName || '（避難所名未入力）',
+            evalMd,
+            evacNum,
+            evacDisplay: evacMatch ? `${evacNum}人` : (evacStr || '人数未入力'),
+            crossItems,
+            triItems,
+            remarks: (d23.remarks || d22.remarks || '').replace(/\s+/g, ' ').trim()
+          });
+        }
+      }
+
+      priorityCandidates.sort((a, b) => {
+        if (b.crossItems.length !== a.crossItems.length) return b.crossItems.length - a.crossItems.length;
+        if (b.triItems.length !== a.triItems.length) return b.triItems.length - a.triItems.length;
+        if (b.evacNum !== a.evacNum) return b.evacNum - a.evacNum;
+        return a.rowNo - b.rowNo;
+      });
+
+      const hrTotal = hrA + hrB + hrC + hrD + hrUncat;
+
+      return {
+        meta: state.meta || {},
+        rowCount,
+        uniqueFacilityCount: uniqueShelterSet.size,
+        evacueeSum,
+        evacueeFilledRows,
+        hrTotal,
+        hrA,
+        hrB,
+        hrC,
+        hrD,
+        hrUncat,
+        hrPercentCells,
+        hrUnknownCells,
+        symPainSum,
+        symDentureSum,
+        symEatSum,
+        evalDefs,
+        evalCounts,
+        priorityCandidates,
+        filtering: isCsvFilterActive(),
+        totalCsvCount: importedCsvRecords.length
+      };
+    }
+
+    function renderStatsDrawer() {
+      const bodyEl = document.getElementById('stats-drawer-body');
+      if (!bodyEl) return;
+
+      const st = computeSummaryStats();
+
+      if (st.rowCount === 0) {
+        bodyEl.innerHTML = `
+          <section class="csv-sec-box">
+            <div class="csv-empty-msg">
+              現在、表に入力されているデータがありません。<br>
+              「🧪 サンプル20件」や「📂 CSV取込・抽出・並替」、または表への直接入力を行うと、ここにリアルタイム集計が表示されます。
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const muni = (st.meta.municipality || '').trim() || '市町村名未設定';
+      const periodStr = (st.meta.start_mm && st.meta.start_dd)
+        ? `（実施期間: ${st.meta.start_mm}/${st.meta.start_dd}${(st.meta.end_mm && st.meta.end_dd) ? '〜' + st.meta.end_mm + '/' + st.meta.end_dd : ''}）`
+        : '';
+
+      const scopeBannerHtml = st.filtering
+        ? `<div class="stats-scope-banner filtering">
+             <div style="font-weight: 700; color: #7dd3fc;">🔍 条件抽出中の表示データを集計中（${st.rowCount}件 / 元CSV全${st.totalCsvCount}件）</div>
+             <div>📍 ${escapeHtml(muni)} ${escapeHtml(periodStr)}</div>
+           </div>`
+        : `<div class="stats-scope-banner">
+             <div style="font-weight: 700; color: #f8fafc;">📋 現在表示中の全表データを集計（全${st.rowCount}行）</div>
+             <div>📍 ${escapeHtml(muni)} ${escapeHtml(periodStr)}</div>
+           </div>`;
+
+      const facilitySubText = (st.uniqueFacilityCount > 0 && st.uniqueFacilityCount < st.rowCount)
+        ? `実${st.uniqueFacilityCount}施設（再評価含）`
+        : (st.uniqueFacilityCount > 0 ? `実${st.uniqueFacilityCount}施設` : '名称入力なし');
+
+      const hrNoteParts = [];
+      if (st.hrPercentCells > 0) hrNoteParts.push(`割合表記${st.hrPercentCells}箇所除く`);
+      if (st.hrUnknownCells > 0) hrNoteParts.push(`不明${st.hrUnknownCells}箇所`);
+      const hrSubText = hrNoteParts.length > 0 ? `※${hrNoteParts.join('・')}` : '内訳a〜d実人数計';
+
+      const evalRowsHtml = st.evalDefs.map(def => {
+        const c = st.evalCounts[def.key];
+        return `
+          <tr>
+            <td class="item-col">${escapeHtml(def.fullLabel)}</td>
+            <td><span class="stats-pill-cross${c.cross === 0 ? ' zero' : ''}">${c.cross}</span></td>
+            <td><span class="stats-pill-tri${c.tri === 0 ? ' zero' : ''}">${c.tri}</span></td>
+            <td style="color: #cbd5e1;">${c.ok}</td>
+            <td style="color: #64748b;">${c.unknown}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const crossFacilityCount = st.priorityCandidates.filter(p => p.crossItems.length > 0).length;
+
+      const prioListHtml = st.priorityCandidates.length === 0
+        ? '<div class="csv-empty-msg">現在、`×` または `△` 評価のある施設はありません。</div>'
+        : st.priorityCandidates.map(item => {
+            const isUrgent = item.crossItems.length > 0;
+            const tagsHtml = [
+              ...item.crossItems.map(lbl => `<span class="stats-tag-cross">${escapeHtml(lbl)}：×</span>`),
+              ...item.triItems.map(lbl => `<span class="stats-tag-tri">${escapeHtml(lbl)}：△</span>`)
+            ].join('');
+            const noteSnippet = item.remarks
+              ? `<div class="stats-prio-note">${escapeHtml(item.remarks.length > 78 ? item.remarks.slice(0, 78) + '…' : item.remarks)}</div>`
+              : '';
+            const metaText = `${item.evalMd ? item.evalMd + ' / ' : ''}${item.evacDisplay}`;
+
+            return `
+              <div class="stats-prio-card${isUrgent ? ' urgent' : ''}">
+                <div class="stats-prio-head">
+                  <div class="stats-prio-name">No.${item.rowNo} ${escapeHtml(item.shelterName)}</div>
+                  <div class="stats-prio-meta">${escapeHtml(metaText)}</div>
+                </div>
+                <div class="stats-prio-tags">${tagsHtml}</div>
+                ${noteSnippet}
+              </div>
+            `;
+          }).join('');
+
+      const hasSymptomNums = (st.symPainSum + st.symDentureSum + st.symEatSum) > 0;
+      const symptomBoxHtml = hasSymptomNums
+        ? `<div class="stats-hr-grid" style="margin-top: 2px;">
+             <div class="stats-hr-item"><span>🦷 痛みあり(Q16計)</span><span class="stats-hr-num">${st.symPainSum.toLocaleString()}人</span></div>
+             <div class="stats-hr-item"><span>👄 義歯問題(Q18計)</span><span class="stats-hr-num">${st.symDentureSum.toLocaleString()}人</span></div>
+             <div class="stats-hr-item" style="grid-column: span 2;"><span>🍚 食事等で不自由な者(Q20計)</span><span class="stats-hr-num">${st.symEatSum.toLocaleString()}人</span></div>
+           </div>`
+        : '';
+
+      bodyEl.innerHTML = `
+        <section class="csv-sec-box">
+          <div class="csv-sec-title">
+            <span>1. 全体集計カード（表示データ連動）</span>
+            <button type="button" class="csv-filter-mini-clear" onclick="renderStatsDrawer()" title="最新の入力値で再計算します">🔄 再集計</button>
+          </div>
+          ${scopeBannerHtml}
+
+          <div class="stats-kpi-grid">
+            <div class="stats-kpi-card">
+              <div class="stats-kpi-label">対象件数</div>
+              <div class="stats-kpi-val">${st.rowCount.toLocaleString()}<span class="unit">件</span></div>
+              <div class="stats-kpi-sub">${escapeHtml(facilitySubText)}</div>
+            </div>
+            <div class="stats-kpi-card">
+              <div class="stats-kpi-label">避難者総数合計</div>
+              <div class="stats-kpi-val">${st.evacueeSum.toLocaleString()}<span class="unit">人</span></div>
+              <div class="stats-kpi-sub">人数記入 ${st.evacueeFilledRows}件計</div>
+            </div>
+            <div class="stats-kpi-card">
+              <div class="stats-kpi-label">ハイリスク延人数</div>
+              <div class="stats-kpi-val">${st.hrTotal.toLocaleString()}<span class="unit">人</span></div>
+              <div class="stats-kpi-sub">${escapeHtml(hrSubText)}</div>
+            </div>
+          </div>
+
+          <div class="stats-hr-grid">
+            <div class="stats-hr-item"><span>a. 乳幼児(就学前)</span><span class="stats-hr-num">${st.hrA.toLocaleString()}人</span></div>
+            <div class="stats-hr-item"><span>b. 妊婦</span><span class="stats-hr-num">${st.hrB.toLocaleString()}人</span></div>
+            <div class="stats-hr-item"><span>c. 高齢者(75歳〜)</span><span class="stats-hr-num">${st.hrC.toLocaleString()}人</span></div>
+            <div class="stats-hr-item"><span>d. 障害・要介護者</span><span class="stats-hr-num">${st.hrD.toLocaleString()}人</span></div>
+            ${st.hrUncat > 0 ? `<div class="stats-hr-item" style="grid-column: span 2;"><span>内訳区分なし入力分</span><span class="stats-hr-num">${st.hrUncat.toLocaleString()}人</span></div>` : ''}
+          </div>
+          ${symptomBoxHtml}
+        </section>
+
+        <section class="csv-sec-box">
+          <div class="csv-sec-title">
+            <span>2. 項目(1)〜(5) 評価別の施設数</span>
+          </div>
+          <table class="stats-eval-table" aria-label="項目別の評価施設数集計">
+            <thead>
+              <tr>
+                <th style="text-align: left;">評価項目</th>
+                <th>× 問題大</th>
+                <th>△ やや問題</th>
+                <th>◎/○ 良好</th>
+                <th>－/未</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${evalRowsHtml}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="csv-sec-box">
+          <div class="csv-sec-title">
+            <span>3. 優先支援候補リスト（該当 ${st.priorityCandidates.length}件 / うち×あり ${crossFacilityCount}件）</span>
+          </div>
+          <div class="csv-sec-desc">
+            評価項目に <strong>×（大いに問題あり）</strong> または <strong>△（やや問題あり）</strong> を含む施設を緊急度・規模順に自動抽出しています。
+          </div>
+          <div class="stats-prio-list">
+            ${prioListHtml}
+          </div>
+        </section>
+
+        <section class="csv-sec-box">
+          <div class="csv-sec-title">
+            <span>4. 本部報告用サマリーテキスト（メール・チャット用）</span>
+            <button type="button" class="csv-filter-mini-clear" onclick="regenerateHqReportText()" title="最新の集計内容から報告文を再生成します">🔄 文章を再生成</button>
+          </div>
+          <div class="csv-sec-desc">
+            上の集計結果から自動生成した報告文です。送信前にテキスト欄内で直接追記・編集してからコピーや保存も行えます。
+          </div>
+          <textarea id="hq-report-textarea" class="stats-report-textarea" aria-label="本部報告用サマリーテキスト">${escapeHtml(buildHqReportText(st))}</textarea>
+          <div class="sheet-btn-row">
+            <button type="button" class="sheet-btn indigo" style="background-color: #0284c7; border-color: #38bdf8;" onclick="copyHqReportText()">
+              📋 報告文をコピー
+            </button>
+            <button type="button" class="sheet-btn emerald" onclick="downloadHqReportTxt()">
+              💾 .txtファイル保存
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildHqReportText(stInput) {
+      const st = stInput || computeSummaryStats();
+      if (!st || st.rowCount === 0) return '';
+
+      const m = st.meta || {};
+      const muni = (m.municipality || '').trim() || '（市町村名未記入）';
+
+      const formatYmd = (yy, mm, dd) => {
+        if (!yy && !mm && !dd) return '';
+        const yPart = yy ? `20${yy}年` : '';
+        const mPart = mm ? `${mm}月` : '';
+        const dPart = dd ? `${dd}日` : '';
+        return `${yPart}${mPart}${dPart}`;
+      };
+
+      const startStr = formatYmd(m.start_yy, m.start_mm, m.start_dd);
+      const endStr = formatYmd(m.end_yy, m.end_mm, m.end_dd);
+      const periodLine = (startStr || endStr)
+        ? ((endStr && endStr !== startStr) ? `${startStr}～${endStr}` : (startStr || endStr))
+        : '（未記入）';
+
+      const createdLine = formatYmd(m.created_yy, m.created_mm, m.created_dd) || '（未記入）';
+      const authorLine = m.author_name
+        ? (m.author_org ? `${m.author_name}（${m.author_org}）` : m.author_name)
+        : (m.author_org ? `（${m.author_org}）` : '（未記入）');
+
+      const uniqNote = (st.uniqueFacilityCount > 0 && st.uniqueFacilityCount < st.rowCount)
+        ? `（実${st.uniqueFacilityCount}施設・再評価含む）`
+        : (st.uniqueFacilityCount > 0 ? `（実${st.uniqueFacilityCount}施設）` : '');
+      const filterNote = st.filtering ? ` ※条件抽出中（元データ全${st.totalCsvCount}件）` : '';
+
+      const hrExtraNotes = [];
+      if (st.hrUncat > 0) hrExtraNotes.push(`区分なし${st.hrUncat}人`);
+      if (st.hrPercentCells > 0) hrExtraNotes.push(`割合表記${st.hrPercentCells}箇所除く`);
+      if (st.hrUnknownCells > 0) hrExtraNotes.push(`不明${st.hrUnknownCells}箇所`);
+      const hrExtraStr = hrExtraNotes.length > 0 ? ` ※${hrExtraNotes.join('・')}` : '';
+
+      const lines = [
+        `【歯科口腔保健ラピッドアセスメント 集計報告】`,
+        `■ 市町村名：${muni}`,
+        `■ 実施期間：${periodLine}`,
+        `■ 作成日：${createdLine} ／ 作成者：${authorLine}`,
+        ``,
+        `【1. 全体集計】${filterNote}`,
+        `・対象件数：${st.rowCount.toLocaleString()}件${uniqNote}`,
+        `・避難者総数合計：${st.evacueeSum.toLocaleString()}人（人数記入${st.evacueeFilledRows}件計）`,
+        `・ハイリスク者延人数：${st.hrTotal.toLocaleString()}人（乳幼児${st.hrA.toLocaleString()}人／妊婦${st.hrB.toLocaleString()}人／後期高齢者${st.hrC.toLocaleString()}人／障害・要介護${st.hrD.toLocaleString()}人）${hrExtraStr}`
+      ];
+
+      if ((st.symPainSum + st.symDentureSum + st.symEatSum) > 0) {
+        lines.push(`・主な訴え延人数：歯や口の痛み ${st.symPainSum.toLocaleString()}人 ／ 義歯紛失・破損 ${st.symDentureSum.toLocaleString()}人 ／ 食事等の不自由 ${st.symEatSum.toLocaleString()}人`);
+      }
+
+      lines.push(``);
+      lines.push(`【2. 項目別 要支援・要確認施設数（×：問題大 ／ △：やや問題）】`);
+      st.evalDefs.forEach(def => {
+        const c = st.evalCounts[def.key];
+        lines.push(`・${def.fullLabel}：× ${c.cross}件 ／ △ ${c.tri}件（良好 ${c.ok}件）`);
+      });
+
+      const crossCnt = st.priorityCandidates.filter(p => p.crossItems.length > 0).length;
+      lines.push(``);
+      lines.push(`【3. 優先支援候補施設（該当${st.priorityCandidates.length}件／うち×あり${crossCnt}件）】`);
+      if (st.priorityCandidates.length === 0) {
+        lines.push(`・該当なし（×・△評価の施設はありません）`);
+      } else {
+        st.priorityCandidates.forEach(item => {
+          const issueTags = [
+            ...item.crossItems.map(l => `${l}:×`),
+            ...item.triItems.map(l => `${l}:△`)
+          ].join('、');
+          const datePart = item.evalMd ? `${item.evalMd}評価・` : '';
+          lines.push(`・[No.${item.rowNo}] ${item.shelterName}（${datePart}${item.evacDisplay}）［${issueTags}］`);
+          if (item.remarks) {
+            lines.push(`  └ 特記：${item.remarks}`);
+          }
+        });
+      }
+
+      return lines.join('\n');
+    }
+
+    function regenerateHqReportText() {
+      const ta = document.getElementById('hq-report-textarea');
+      if (!ta) return;
+      ta.value = buildHqReportText(computeSummaryStats());
+      showToast('本部報告文を最新の集計値で再生成しました');
+    }
+
+    async function copyHqReportText() {
+      const ta = document.getElementById('hq-report-textarea');
+      const text = ta ? ta.value : buildHqReportText(computeSummaryStats());
+      if (!text.trim()) {
+        showToast('コピーする報告文がありません', true);
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast('本部報告用サマリーをクリップボードにコピーしました');
+          return;
+        }
+      } catch (e) {
+        // フォールバックへ進む
+      }
+
+      try {
+        if (ta) {
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          window.getSelection().removeAllRanges();
+          showToast('本部報告用サマリーをクリップボードにコピーしました');
+        }
+      } catch (err) {
+        showToast('コピーに失敗しました。テキストを選択してコピーしてください', true);
+      }
+    }
+
+    function downloadHqReportTxt() {
+      const ta = document.getElementById('hq-report-textarea');
+      const text = ta ? ta.value : buildHqReportText(computeSummaryStats());
+      if (!text.trim()) {
+        showToast('保存する報告文がありません', true);
+        return;
+      }
+
+      const muniEl = document.querySelector('[data-meta="municipality"]');
+      const rawMuni = muniEl ? muniEl.value.trim() : '';
+      const safeMuni = rawMuni
+        .replace(/[\\/:*?"<>|\r\n\s　]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 30);
+
+      const now = new Date();
+      const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      const filename = safeMuni
+        ? `災歯アセスメント集計報告_${safeMuni}_${ymd}.txt`
+        : `災歯アセスメント集計報告_${ymd}.txt`;
+
+      const crlfText = '\uFEFF' + text.replace(/\r\n/g, '\n').replace(/\n/g, '\r\n') + '\r\n';
+      const blob = new Blob([crlfText], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`報告文を「${filename}」として保存しました`);
+    }
+
+    /* =========================================================
+       Step 5-4a：「？ 操作説明」ヘルプスライドパネル開閉
+       ========================================================= */
+    function openHelpDrawer() {
+      closeCsvDrawer();
+      closeSheetsDrawer();
+      closeStatsDrawer();
+      closePrintModal();
+      closeEvalPicker();
+      showClearConfirm(false);
+      showPageDeleteConfirm(false);
+      const drawer = document.getElementById('help-drawer');
+      const backdrop = document.getElementById('help-backdrop');
+      if (drawer) drawer.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+    }
+
+    function closeHelpDrawer() {
+      const drawer = document.getElementById('help-drawer');
+      const backdrop = document.getElementById('help-backdrop');
+      if (drawer) drawer.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('open');
     }
 
     window.addEventListener('resize', () => {
